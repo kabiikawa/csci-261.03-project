@@ -15,7 +15,7 @@
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{Textual Analysis of a Presidential Term}
+\title{Textual Analysis of Legislative Documents}
 
 \author{\IEEEauthorblockN{1\textsuperscript{st} Roselyn Crisostomo}
 \IEEEauthorblockA{\textit{Department of Information Systems and Computer Science} \\
@@ -27,24 +27,24 @@ roselyn.mae.crisostomo@student.ateneo.edu}
 \maketitle
 
 \begin{abstract}
-Abstract
+This research used textual analysis on legislative documents or Republic Acts for Former President Rodrigo R. Duterte's term during 2016 to 2022. Comparisons between State of the Nation Addresses or SONAs and the RAs were done in order to understand the legislative-executive relationship during this period and whether the president's plans and priorities were reflected in the laws. Two main social computing techniques were used, namely, clustering analysis and topic modeling. Clustering analysis revealed certain groups such as hospital improvements, franchise grants, and the influential laws with differing matters under a single cluster. Topic modeling revealed how priorities for each year shifted, particularly during the COVID-19 pandemic.
 \end{abstract}
 
 \begin{IEEEkeywords}
-social computing
+social computing, legislation, textual analysis
 \end{IEEEkeywords}
 
 \section{Introduction}
 Temporal analysis is a way to gain insight into a data's behavior over time. It allows examiners to see patterns and understand which could influence a certain variable. Most commonly it is used for predicting future outcomes based on past behavior or trends, such as forecasting sales. In this research, it will be applied on a dataset of Philippine legislative statutes or Republic Acts (RA), representing a snapshot of the Former President Rodrigo Roa Duterte's (FPRRD) presidency.
 
-There are multiple facets in appreciating a past leader's performance. It can be judged based on the economic impact or even on mass popularity. This research focuses on identifying the tangible effects under the former president's administration by looking into the new laws or amendments performed during his term. This analysis also seeks to objectively evaluate whether there were effective legal reforms that reflected what was promised to the Filipino people. The study will apply social computing techniques such as topic modeling and clustering analysis on the collected dataset to process the textual data, then provide an interpretation of the outcome of those models.
+There are multiple facets in appreciating a past leader's performance. It can be judged based on the economic impact or even on mass popularity. This research focuses on capturing the relationship between Congress, the legislature of the government of the Philippines, and FPRRD during his term, by analyzing the new laws or amendments made and comparing against the president's priorities and plans based on his yearly SONA speeches. This analysis also seeks to objectively evaluate whether there were effective legal reforms that reflected what was promised to the Filipino people. The study will apply social computing techniques such as topic modeling and clustering analysis on the collected dataset to process the textual data, then provide an interpretation of the outcome of those models.
 
 \section{Research Questions}
 This study seeks to answer the following research questions:
 
 \begin{enumerate}
-    \item Which areas were the main priorities of the previous administration?
-    \item How did the previous administration respond to yearly events by way of legislation?
+    \item Which areas were the main priorities of Congress and the previous admin during FPRRD's term?
+    \item How did Congress and the previous admin respond to yearly events by way of legislation?
 \end{enumerate}
 
 \section{Review of Related Literature}
@@ -94,11 +94,11 @@ The two approaches that will be used for analysis and interpretation are cluster
 
 \subsubsection{Clustering}
 
-TF-IDF scores were extracted using \texttt{TfidfVectorizer} from the \texttt{sklearn.feature\_extraction.text} library. These scores are then used as input to get the cosine similarity for the entire corpus, and use it to visualize the clustering of similar documents using \texttt{AgglomerativeClustering} from the \texttt{sklearn.cluster} library. The complete details of these scores were recorded in a \texttt{.csv} file which can be found in the Github repository linked in section \ref{code_availability}.
+TF-IDF scores were extracted using \texttt{TfidfVectorizer} from the \texttt{sklearn.feature\_extraction.text} library. These scores are then used as input to get the cosine similarity for the entire corpus, and use it to visualize the clustering of similar documents using \texttt{AgglomerativeClustering} from the \texttt{sklearn.cluster} library.
 
 The total number of dimensions per text resulted to 16,026. The total number of clusters used was 10. This is after multiple calibrations to determine the right amount enough to gain insights to the corpus. Adding more clusters would've resulted to a more fine-grained grouping but would be too difficult to interpret for the purposes of identifying the major groups.
 
-The intention is to gain a high-level understanding of the contents of the RAs, and which kinds of groups or fields comprises the corpus. This could also highlight what the previous administration has placed its priorities on.
+The intention is to gain a high-level understanding of the contents of the RAs, and which kinds of groups or fields comprises the corpus. This could also highlight what Congress has placed its priorities on.
 
 \subsubsection{Topic Modeling}
 
@@ -213,7 +213,7 @@ The following subjects were derived on the matters discussed during each SONA, a
 
 It is noticeable from figure \ref{fig:clustering_sona} that these are all contained under Cluster 6 that was previously determined to contain the most influential acts.
 
-Looking at the bigger picture, this cluster is a much smaller portion when viewed as a whole. It's difficult to speculate whether this implies that the previous administration performed better or worse in terms of creating new laws, or improving existing ones. For that, it would be better to compare with how the clustering would look like for the preceding administrations in order to observe their distribution. There is also the matter of implementation that cannot be evaluated by looking at legislations alone.
+Looking at the bigger picture, this cluster is a much smaller portion when viewed as a whole. It's difficult to assess whether this implies that Congress performed better or worse during the previous term in terms of creating new laws, or improving existing ones. For that, it would be better to compare with how the clustering would look like for the preceding administrations in order to observe their distribution. There is also the matter of implementation that cannot be evaluated by looking at legislations alone.
 
 \subsection{Topic Modeling Analysis}
 
@@ -345,15 +345,11 @@ An example is FPRRD's persistence and promise in eradicating illegal drugs from 
 
 It can also be considered that the subject of these RAs are too scattered. There are too many sectors involved, and naturally the generated topics will be too diverse.
 
-\subsection{Code Availability}\label{code_availability}
-
-The notebooks are uploaded on Github with this link:
-
 \section{Conclusion}
 
-Two main social computing techniques were used to assess the RAs approved during FPRRD's term from 2016 to 2022. Clustering analysis revealed certain groups such as hospital improvements, franchise grants, and the landmark laws with differing matters under a single cluster. Topic modeling revealed how priorities for each year shifted, particularly during the COVID-19 pandemic.
+Two main social computing techniques were used to assess the RAs approved during FPRRD's term from 2016 to 2022. Clustering analysis revealed certain groups such as hospital improvements, franchise grants, and the influential laws with differing matters under a single cluster. Topic modeling revealed how priorities for each year shifted, particularly during the COVID-19 pandemic.
 
-For future work, it would be beneficial to compare how the topic distribution and clusters would show for other presidents' to make a more informed evaluation on judgment on an administration's performance in helping to improve the conditions of the country.
+For future work, a comparison of the topic distribution and clusters would for previous terms would provide insights about the contents of legislation to understand more of what is typical or usual. It can then also be compared similarly to the respective president's plans for the country, and whether they were reflected in new laws or not.
 
 \begin{thebibliography}{00}
 \bibitem{graphsage} Pedro, Z. G. S., \& Ballera, M. A. (2025). GraphLawPH: Graph-Based Representation and Analysis of Philippine Republic Acts Using GraphSAGE. 2025 8th International Seminar on Research of Information Technology and Intelligent Systems (ISRITI), 667-672. https://doi.org/10.1109/ISRITI68345.2025.11393352
