@@ -19,4 +19,7 @@ The ff. notebooks were used for experimenting and analyzing with the results of 
 2. `4.1 - Topic Analysis.ipynb` - used for creating pie charts of the yearly topic distribution. Requires the `top_topics.csv` and `top_topic_documents.csv` files.
 
 # Dataset
-The dataset was downloaded from https://huggingface.co/datasets/bettergovph/gov-library, specifically the `repacts` (Republic Acts).
+The dataset was downloaded from https://huggingface.co/datasets/bettergovph/gov-library, specifically the `repacts` (Republic Acts). The filename is `repacts.parquet`.
+
+# Other Files
+Some documents were found to be missing some sections when comparing with other online source of Republic Acts and these were fixed by copying the complete text into `ra_<number>_complete.txt` files.
